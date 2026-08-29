@@ -271,6 +271,13 @@ def open_fonts(jp_style: str, eng_style: str):
     jp_font.selection.none()
     eng_font.selection.none()
 
+    # Circle M+ の「ヘ」は外周が反時計回りになっている一方、濁点・半濁点は
+    # 時計回りになっている。macOS の font smoothing では輪郭方向ごとに
+    # 太る向きが変わるため、「ベ」「ペ」の各パーツの太さが揃わなくなる。
+    # 座標は変えず、外周を時計回り、内周を反時計回りに正規化する。
+    for unicode_value in [0x30D8, 0x30D9, 0x30DA]:
+        jp_font[unicode_value].correctDirection()
+
     return jp_font, eng_font
 
 
